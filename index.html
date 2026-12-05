@@ -647,7 +647,9 @@
           await loadScript(
             "https://cdn.botpress.cloud/webchat/v3.7/inject.js"
           );
-
+window.botpress.on("webchat:initialized", () => {
+  window.botpress.open();
+});
           await loadScript(
             "https://files.bpcontent.cloud/2026/11/29/10/20261129100247-BYC3YC5G.js"
           );
