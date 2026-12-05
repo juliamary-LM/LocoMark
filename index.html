@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LocoMark: an AI-assisted learning environment for multilingual professional communication.">
+  <title>LocoMark | AI-Assisted Learning</title>
+
+  <style>
+    :root {
+      --background: #f5f7fa;
+      --surface: #ffffff;
+      --text: #172b3a;
+      --primary: #173d56;
+      --border: #687986;
+      --focus: #a64b00;
+      font-size: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    body.high-contrast {
+      --background: #000000;
+      --surface: #000000;
+      --text: #ffffff;
+      --primary: #000000;
+      --border: #ffffff;
+      --focus: #ffff00;
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 1rem;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      line-height: 1.4;
+    }
+
+    header p {
+      max-width: 800px;
+    }
+
+    nav, .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    button, select {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    button[aria-pressed="true"] {
+      text-decoration: underline;
+      border-width: 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    header :focus-visible {
+      outline-color: #ffff00;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -1000px;
+      left: 1rem;
+      background: var(--surface);
+      color: var(--text);
+      padding: 1rem;
+      z-index: 9999;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    #bp-embedded-webchat {
+      width: 100%;
+      height: 650px;
+      height: 75dvh;
+      min-height: 400px;
+      position: relative;
+    }
+
+    #bp-embedded-webchat:empty {
+      min-height: 0;
+      height: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1rem;
+    }
+
+    .notice {
+      border-left: 4px solid var(--border);
+      padding-left: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      section {
+        padding: 1rem;
+      }
+
+      .container {
+        padding: 0.75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content"
+     data-i18n="skip">
+    Skip to main content
+  </a>
+
+  <header>
+    <div class="container">
+      <h1>LocoMark</h1>
+      <p data-i18n="subtitle">
+        AI-assisted learning for multilingual
+        professional communication
+      </p>
+
+      <nav aria-label="Website navigation" id="navigation">
+        <a href="#welcome" data-i18n="home">Home</a>
+        <a href="#chat" data-i18n="chatNav">Chatbot</a>
+        <a href="#research" data-i18n="researchNav">Research</a>
+        <a href="#accessibility" data-i18n="accessNav">
+          Accessibility
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section aria-labelledby="preferences-heading">
+
+      <h2 id="preferences-heading"
+          data-i18n="preferences">
+        Language and accessibility preferences
+      </h2>
+
+      <label for="language" data-i18n="language">
+        Website language
+      </label>
+
+      <select id="language">
+        <option value="en" lang="en">English</option>
+        <option value="it" lang="it">Italiano</option>
+        <option value="es" lang="es">Español</option>
+      </select>
+
+      <p data-i18n="accessIntro">
+        Accessibility is built into this website.
+        The following controls are optional.
+      </p>
+
+      <div class="controls">
+
+        <button id="increase" data-i18n="increase">
+          Increase text size (A+)
+        </button>
+
+        <button id="decrease" data-i18n="decrease">
+          Decrease text size (A−)
+        </button>
+
+        <button id="contrast" aria-pressed="false"
+                data-i18n="contrast">
+          High contrast
+        </button>
+
+        <button id="read" data-i18n="read">
+          Read introduction aloud
+        </button>
+
+        <button id="stop" data-i18n="stop">
+          Stop audio
+        </button>
+
+        <button id="reset" data-i18n="reset">
+          Reset preferences
+        </button>
+
+      </div>
+
+      <p id="status" role="status"
+         aria-live="polite"></p>
+
+    </section>
+
+    <main id="main-content" tabindex="-1">
+
+      <section id="welcome"
+               aria-labelledby="welcome-heading">
+
+        <h2 id="welcome-heading"
+            data-i18n="welcome">
+          Welcome to LocoMark
+        </h2>
+
+        <p id="introduction" data-i18n="intro">
+          LocoMark is an AI-assisted educational
+          environment designed to support students
+          and professionals in translation,
+          localization, terminology, transcreation,
+          copywriting and search engine optimization.
+        </p>
+
+        <p data-i18n="purpose">
+          Its purpose is to encourage independent
+          reasoning, interdisciplinary learning
+          and critical evaluation of AI-generated
+          content.
+        </p>
+
+      </section>
+
+      <section id="chat"
+               aria-labelledby="chat-heading">
+
+        <h2 id="chat-heading"
+            data-i18n="chatHeading">
+          Interact with LocoMark
+        </h2>
+
+        <p data-i18n="chatInstructions">
+          Open the chatbot to begin. You can select
+          your preferred interaction language
+          during the chatbot's onboarding process.
+        </p>
+
+        <p class="notice" data-i18n="testNotice">
+          Development preview. The chatbot is
+          provided through Botpress. Opening it
+          connects your browser to that service.
+          Do not enter personal or sensitive
+          information. This version is not yet
+          approved for research participation.
+        </p>
+
+        <button id="start-chat"
+                data-i18n="startChat">
+          Open chatbot
+        </button>
+
+        <p id="chat-status" role="status"
+           aria-live="polite"></p>
+
+        <div id="bp-embedded-webchat"></div>
+
+        <noscript>
+          JavaScript is required to load the chatbot.
+        </noscript>
+
+      </section>
+
+      <section id="research"
+               aria-labelledby="research-heading">
+
+        <h2 id="research-heading"
+            data-i18n="researchHeading">
+          About the research project
+        </h2>
+
+        <p data-i18n="researchText">
+          LocoMark has been developed as part of
+          doctoral research in English Linguistics
+          at Universidad Complutense de Madrid.
+          The project explores the intersection
+          of artificial intelligence, translation,
+          localization, SEO and copywriting.
+        </p>
+
+        <p data-i18n="researchConsent">
+          Research participation is voluntary.
+          Formal research information and privacy
+          documentation will be provided before
+          research data collection begins.
+        </p>
+
+      </section>
+
+      <section id="accessibility"
+               aria-labelledby="access-heading">
+
+        <h2 id="access-heading"
+            data-i18n="accessHeading">
+          Accessibility statement
+        </h2>
+
+        <p data-i18n="accessText">
+          LocoMark aims to meet WCAG 2.2 Level AA.
+          The website is designed to support
+          keyboard navigation, screen readers,
+          text resizing and high-contrast viewing.
+        </p>
+
+        <p data-i18n="accessLimit">
+          Accessibility testing is ongoing.
+          The embedded third-party chatbot has
+          not yet been independently verified
+          for full accessibility compliance.
+        </p>
+
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Julia Mary Scilabra — LocoMark</p>
+      <p data-i18n="footer">
+        Independent doctoral research project.
+        Development preview.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+
+      it: {
+        skip: "Vai al contenuto principale",
+        subtitle: "Apprendimento assistito dall'IA per la comunicazione professionale multilingue",
+        home: "Home",
+        chatNav: "Chatbot",
+        researchNav: "Ricerca",
+        accessNav: "Accessibilità",
+        preferences: "Preferenze linguistiche e di accessibilità",
+        language: "Lingua del sito",
+        accessIntro: "L'accessibilità è integrata nel sito. I seguenti comandi sono facoltativi.",
+        increase: "Aumenta dimensione del testo (A+)",
+        decrease: "Riduci dimensione del testo (A−)",
+        contrast: "Contrasto elevato",
+        read: "Ascolta l'introduzione",
+        stop: "Interrompi audio",
+        reset: "Ripristina preferenze",
+        welcome: "Benvenuti in LocoMark",
+        intro: "LocoMark è un ambiente educativo assistito dall'IA progettato per supportare studenti e professionisti nella traduzione, localizzazione, terminologia, transcreation, copywriting e ottimizzazione per i motori di ricerca.",
+        purpose: "Il suo obiettivo è promuovere il ragionamento autonomo, l'apprendimento interdisciplinare e la valutazione critica dei contenuti generati dall'IA.",
+        chatHeading: "Interagisci con LocoMark",
+        chatInstructions: "Apri il chatbot per iniziare. Potrai scegliere la lingua di interazione durante la procedura iniziale.",
+        testNotice: "Versione in fase di sviluppo. Il chatbot è fornito tramite Botpress. Aprendolo, il browser si collega a tale servizio. Non inserire dati personali o sensibili. Questa versione non è ancora approvata per la partecipazione alla ricerca.",
+        startChat: "Apri il chatbot",
+        researchHeading: "Il progetto di ricerca",
+        researchText: "LocoMark è stato sviluppato nell'ambito di una ricerca dottorale in Linguistica Inglese presso la Universidad Complutense de Madrid. Il progetto esplora l'intersezione tra intelligenza artificiale, traduzione, localizzazione, SEO e copywriting.",
+        researchConsent: "La partecipazione alla ricerca è volontaria. Le informazioni formali sulla ricerca e la documentazione sulla privacy saranno fornite prima della raccolta dei dati.",
+        accessHeading: "Dichiarazione di accessibilità",
+        accessText: "LocoMark mira a soddisfare le WCAG 2.2 di livello AA. Il sito è progettato per supportare la navigazione da tastiera, gli screen reader, il ridimensionamento del testo e il contrasto elevato.",
+        accessLimit: "Le verifiche di accessibilità sono in corso. La piena conformità del chatbot integrato di terze parti non è ancora stata verificata in modo indipendente.",
+        footer: "Progetto di ricerca dottorale indipendente. Versione in fase di sviluppo."
+      },
+
+      es: {
+        skip: "Ir al contenido principal",
+        subtitle: "Aprendizaje asistido por IA para la comunicación profesional multilingüe",
+        home: "Inicio",
+        chatNav: "Chatbot",
+        researchNav: "Investigación",
+        accessNav: "Accesibilidad",
+        preferences: "Preferencias de idioma y accesibilidad",
+        language: "Idioma del sitio web",
+        accessIntro: "La accesibilidad está integrada en este sitio web. Los siguientes controles son opcionales.",
+        increase: "Aumentar tamaño del texto (A+)",
+        decrease: "Reducir tamaño del texto (A−)",
+        contrast: "Alto contraste",
+        read: "Escuchar la introducción",
+        stop: "Detener audio",
+        reset: "Restablecer preferencias",
+        welcome: "Bienvenidos a LocoMark",
+        intro: "LocoMark es un entorno educativo asistido por IA diseñado para apoyar a estudiantes y profesionales en traducción, localización, terminología, transcreación, redacción publicitaria y optimización para motores de búsqueda.",
+        purpose: "Su objetivo es fomentar el razonamiento autónomo, el aprendizaje interdisciplinar y la evaluación crítica de los contenidos generados por IA.",
+        chatHeading: "Interactúa con LocoMark",
+        chatInstructions: "Abre el chatbot para empezar. Podrás seleccionar el idioma de interacción durante el proceso inicial.",
+        testNotice: "Versión en desarrollo. El chatbot se proporciona mediante Botpress. Al abrirlo, el navegador se conecta a dicho servicio. No introduzcas datos personales ni sensibles. Esta versión todavía no está aprobada para participar en la investigación.",
+        startChat: "Abrir el chatbot",
+        researchHeading: "Sobre el proyecto de investigación",
+        researchText: "LocoMark se ha desarrollado en el marco de una investigación doctoral en Lingüística Inglesa en la Universidad Complutense de Madrid. El proyecto explora la intersección entre inteligencia artificial, traducción, localización, SEO y redacción publicitaria.",
+        researchConsent: "La participación en la investigación es voluntaria. La información formal sobre la investigación y la documentación de privacidad se facilitarán antes de la recogida de datos.",
+        accessHeading: "Declaración de accesibilidad",
+        accessText: "LocoMark aspira a cumplir las WCAG 2.2 de nivel AA. El sitio está diseñado para facilitar la navegación mediante teclado, los lectores de pantalla, el cambio de tamaño del texto y el alto contraste.",
+        accessLimit: "Las pruebas de accesibilidad están en curso. El cumplimiento íntegro de los requisitos de accesibilidad del chatbot integrado todavía no se ha verificado de forma independiente.",
+        footer: "Proyecto de investigación doctoral independiente. Versión en desarrollo."
+      }
+    };
+
+    const english = {};
+
+    document.querySelectorAll("[data-i18n]")
+      .forEach(element => {
+        english[element.dataset.i18n] =
+          element.textContent.trim();
+      });
+
+    translations.en = english;
+
+    const messages = {
+      en: {
+        nav: "Website navigation",
+        size: "Text size",
+        reset: "Preferences reset.",
+        unavailable: "Audio reading is unavailable in this browser.",
+        loading: "Loading chatbot.",
+        loaded: "Chatbot scripts loaded. Check the chat area.",
+        error: "The chatbot could not load. Please reload the page and try again."
+      },
+      it: {
+        nav: "Navigazione del sito",
+        size: "Dimensione del testo",
+        reset: "Preferenze ripristinate.",
+        unavailable: "La lettura audio non è disponibile in questo browser.",
+        loading: "Caricamento del chatbot.",
+        loaded: "Script caricati. Controlla l'area del chatbot.",
+        error: "Impossibile caricare il chatbot. Ricarica la pagina e riprova."
+      },
+      es: {
+        nav: "Navegación del sitio",
+        size: "Tamaño del texto",
+        reset: "Preferencias restablecidas.",
+        unavailable: "La lectura de audio no está disponible en este navegador.",
+        loading: "Cargando el chatbot.",
+        loaded: "Scripts cargados. Comprueba el área del chatbot.",
+        error: "No se pudo cargar el chatbot. Recarga la página e inténtalo de nuevo."
+      }
+    };
+
+    let currentLanguage = "en";
+    let fontSize = 100;
+    let chatState = "";
+
+    const status = document.getElementById("status");
+    const chatStatus = document.getElementById("chat-status");
+
+    function stopAudio() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function changeLanguage(language) {
+      stopAudio();
+      currentLanguage = language;
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-i18n]")
+        .forEach(element => {
+          element.textContent =
+            translations[language][element.dataset.i18n];
+        });
+
+      document.getElementById("navigation")
+        .setAttribute("aria-label", messages[language].nav);
+
+      status.textContent = "";
+
+      if (chatState) {
+        chatStatus.textContent =
+          messages[language][chatState];
+      }
+    }
+
+    document.getElementById("language")
+      .addEventListener("change", event => {
+        changeLanguage(event.target.value);
+      });
+
+    function updateSize(amount) {
+      fontSize = Math.min(200,
+        Math.max(100, fontSize + amount));
+
+      document.documentElement.style.fontSize =
+        fontSize + "%";
+
+      status.textContent =
+        messages[currentLanguage].size +
+        ": " + fontSize + "%";
+    }
+
+    document.getElementById("increase")
+      .addEventListener("click", () => updateSize(10));
+
+    document.getElementById("decrease")
+      .addEventListener("click", () => updateSize(-10));
+
+    document.getElementById("contrast")
+      .addEventListener("click", function () {
+        const enabled =
+          document.body.classList.toggle("high-contrast");
+
+        this.setAttribute("aria-pressed", String(enabled));
+      });
+
+    document.getElementById("read")
+      .addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) {
+          status.textContent =
+            messages[currentLanguage].unavailable;
+          return;
+        }
+
+        stopAudio();
+
+        const speech = new SpeechSynthesisUtterance(
+          document.getElementById("welcome-heading").textContent +
+          ". " +
+          document.getElementById("introduction").textContent +
+          " " +
+          translations[currentLanguage].purpose
+        );
+
+        speech.lang = {
+          en: "en-US",
+          it: "it-IT",
+          es: "es-ES"
+        }[currentLanguage];
+
+        speech.rate = 0.9;
+        window.speechSynthesis.speak(speech);
+      });
+
+    document.getElementById("stop")
+      .addEventListener("click", stopAudio);
+
+    document.getElementById("reset")
+      .addEventListener("click", () => {
+        fontSize = 100;
+        document.documentElement.style.fontSize = "100%";
+        document.body.classList.remove("high-contrast");
+
+        document.getElementById("contrast")
+          .setAttribute("aria-pressed", "false");
+
+        stopAudio();
+
+        status.textContent =
+          messages[currentLanguage].reset;
+      });
+
+    function loadScript(url) {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = url;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.body.appendChild(script);
+      });
+    }
+
+    document.getElementById("start-chat")
+      .addEventListener("click", async function () {
+
+        if (this.getAttribute("aria-disabled") === "true") {
+          return;
+        }
+
+        this.setAttribute("aria-disabled", "true");
+        chatState = "loading";
+        chatStatus.textContent =
+          messages[currentLanguage].loading;
+
+        try {
+          await loadScript(
+            "https://cdn.botpress.cloud/webchat/v3.7/inject.js"
+          );
+
+          await loadScript(
+            "https://files.bpcontent.cloud/2026/11/29/10/20261129100247-BYC3YC5G.js"
+          );
+
+          chatState = "loaded";
+
+        } catch (error) {
+          chatState = "error";
+        }
+
+        chatStatus.textContent =
+          messages[currentLanguage][chatState];
+      });
+  </script>
+
+</body>
+</html>
