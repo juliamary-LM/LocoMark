@@ -95,18 +95,19 @@
       text-decoration: underline;
     }
 
-    :focus-visible {
-      outline: 3px solid var(--focus);
+    :focus {
+      outline: 4px solid var(--focus) !important;
       outline-offset: 4px;
     }
 
-    header :focus-visible {
-      outline-color: #ffff00;
+    header :focus {
+      outline-color: #ffff00 !important;
     }
 
     .skip-link {
-      position: absolute;
-      top: -1000px;
+      position: fixed;
+      top: 1rem;
+      transform: translateY(calc(-100% - 2rem));
       left: 1rem;
       background: var(--surface);
       color: var(--text);
@@ -115,7 +116,7 @@
     }
 
     .skip-link:focus {
-      top: 1rem;
+      transform: none;
     }
 
     section {
@@ -316,7 +317,7 @@
           approved for research participation.
         </p>
 
-        <button id="start-chat"
+        <button id="start-chat" aria-controls="bp-embedded-webchat" aria-expanded="false"
                 data-i18n="startChat">
           Open chatbot
         </button>
@@ -324,7 +325,7 @@
         <p id="chat-status" role="status"
            aria-live="polite"></p>
 
-        <div id="bp-embedded-webchat" hidden role="region" aria-labelledby="chat-heading"></div>
+        <div id="bp-embedded-webchat" hidden tabindex="0" role="region" aria-labelledby="chat-heading"></div>
 
         <noscript>
           JavaScript is required to load the chatbot.
@@ -639,6 +640,7 @@
 
         const host = document.getElementById("bp-embedded-webchat");
         host.hidden = false;
+        this.setAttribute("aria-expanded", "true");
         let observer;
         let timer;
         function fail() {
@@ -667,6 +669,7 @@
             clearTimeout(timer);
             chatState = "loaded";
             chatStatus.textContent = messages[currentLanguage].loaded;
+            if (document.activeElement === this) host.focus();
           });
           await loadScript("https://files.bpcontent.cloud/2026/11/29/10/20261129100247-BYC3YC5G.js");
           mountChat();
