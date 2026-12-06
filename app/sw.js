@@ -1,11 +1,10 @@
-const CACHE = 'locomark-app-v2';
+const CACHE = 'locomark-app-v3';
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE).then(cache => cache.addAll([
       './',
       './index.html',
-      './mobile-final-preview.html',
       './manifest.json',
       './icon-192.png',
       './icon-512.png'
